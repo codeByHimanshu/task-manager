@@ -3,12 +3,7 @@ import Task from "../models/Task.js";
 
 export const createTask = async (req, res) => {
   try {
-    const {
-      title,
-      description,
-      priority,
-      dueDate,
-    } = req.body;
+    const { title, description, priority, dueDate } = req.body;
 
     const task = await Task.create({
       title,
@@ -30,7 +25,6 @@ export const createTask = async (req, res) => {
     });
   }
 };
-
 
 export const assignTask = async (req, res) => {
   try {
@@ -76,13 +70,9 @@ export const updateTask = async (req, res) => {
   try {
     const { taskId } = req.params;
 
-    const task = await Task.findByIdAndUpdate(
-      taskId,
-      req.body,
-      {
-        new: true,
-      }
-    );
+    const task = await Task.findByIdAndUpdate(taskId, req.body, {
+      new: true,
+    });
 
     if (!task) {
       return res.status(404).json({
@@ -139,6 +129,24 @@ export const getAllTasks = async (req, res) => {
       success: true,
       count: tasks.length,
       tasks,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+export const getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find({
+      role: "user",
+    }).select("-password");
+
+    res.status(200).json({
+      success: true,
+      users,
     });
   } catch (error) {
     res.status(500).json({

@@ -5,9 +5,12 @@ import jwt from "jsonwebtoken";
 
 export const register = async (req, res) => {
   try {
+    console.log("BODY:", req.body);
     const { name, email, password, role } = req.body;
+     console.log(name, email, password, role);
 
-    if (!name || !email || !password) {
+
+    if (!name || !email || !password || !role) {
       return res.status(400).json({
         success: false,
         message: "All fields are required",

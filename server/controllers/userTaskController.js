@@ -28,6 +28,8 @@ export const updateTaskStatus = async (req, res) => {
       assignedTo: req.user.id,
     });
 
+    console.log("Found Task:", task);
+
     if (!task) {
       return res.status(404).json({
         success: false,

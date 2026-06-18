@@ -8,7 +8,7 @@ const userRouter = express.Router()
 
  userRouter.get( "/my-tasks",authMiddleware, userMiddleware, getMyTasks)
 
-userRouter.put( "/update-status/:taskId", authMiddleware, userMiddleware)
+userRouter.put( "/update-status/:taskId", authMiddleware, userMiddleware,updateTaskStatus)
 
 
 export default userRouter

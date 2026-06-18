@@ -1,57 +1,64 @@
+import { useState } from "react";
+import { useSelector } from "react-redux";
 
-const UserDashboard=()=> {
+import MyTasks from "../components/user/MyTasks";
+import UpdateTaskStatus from "../components/user/UpdateTaskStatus";
+
+function UserDashboard() {
+  const user = useSelector(
+    (state) => state.auth.user
+  );
+
+  const [activeTab, setActiveTab] =
+    useState("tasks");
+
+  const [selectedTask, setSelectedTask] =
+    useState(null);
+
   return (
     <div className="min-h-screen bg-gray-100">
-     
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-8">
-        <div className="bg-white p-6 rounded-lg shadow">
-          <h3 className="text-gray-500">Assigned Tasks</h3>
-          <h2 className="text-4xl font-bold mt-2">10</h2>
+      <div className="bg-green-500 text-white px-8 py-4 flex justify-between items-center">
+
+        <h1 className="text-2xl font-bold">
+          User Dashboard
+        </h1>
+
+        <div>
+          <h2 className="font-semibold">
+            {user?.name}
+          </h2>
+          <p>{user?.role}</p>
         </div>
 
-        <div className="bg-white p-6 rounded-lg shadow">
-          <h3 className="text-gray-500">Completed Tasks</h3>
-          <h2 className="text-4xl font-bold mt-2">6</h2>
-        </div>
-
-        <div className="bg-white p-6 rounded-lg shadow">
-          <h3 className="text-gray-500">Pending Tasks</h3>
-          <h2 className="text-4xl font-bold mt-2">4</h2>
-        </div>
       </div>
 
-   
-      <div className="bg-white mx-8 p-6 rounded-lg shadow">
-        <h2 className="text-xl font-semibold mb-4">My Tasks</h2>
+      <div className="p-6">
 
-        <table className="w-full">
-          <thead>
-            <tr className="border-b">
-              <th className="text-left py-3">Task</th>
-              <th className="text-left py-3">Deadline</th>
-              <th className="text-left py-3">Status</th>
-            </tr>
-          </thead>
+        {activeTab === "tasks" && (
+          <MyTasks
+            setSelectedTask={
+              setSelectedTask
+            }
+            setActiveTab={
+              setActiveTab
+            }
+          />
+        )}
 
-          <tbody>
-            <tr className="border-b">
-              <td className="py-3">Build Login Page</td>
-              <td>20 June 2026</td>
-              <td>Pending</td>
-            </tr>
+        {activeTab === "update" && (
+          <UpdateTaskStatus
+            task={selectedTask}
+            setActiveTab={
+              setActiveTab
+            }
+          />
+        )}
 
-            <tr>
-              <td className="py-3">Backend Integration</td>
-              <td>18 June 2026</td>
-              <td>Completed</td>
-            </tr>
-          </tbody>
-        </table>
       </div>
+
     </div>
   );
 }
 
-export default UserDashboard
+export default UserDashboard;
